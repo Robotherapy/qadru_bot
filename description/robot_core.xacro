@@ -1,233 +1,104 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="qadru_bot">
-
-
-  <!-- Root Link (base_link) -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="qadru_bot">
+  <xacro:include filename="inertial_macros.xacro"/>
+  <!-- base_link is at the body centre; spawn height belongs in the launch file. -->
   <link name="base_link"/>
-
-  <!-- Body Link -->
   <link name="body">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/body_final.stl" scale="1 1 1"/>
-      </geometry>
+      <geometry><mesh filename="package://qadru_bot/meshes/body_final.stl"/></geometry>
+      <material name="body_blue"><color rgba="0.12 0.35 0.65 1"/></material>
     </visual>
+    <collision>
+      <origin xyz="0 0 0.0075"/>
+      <geometry><box size="0.52 0.12 0.105"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="2.0" x="0.52" y="0.12" z="0.105">
+      <origin xyz="0 0 0"/>
+    </xacro:inertial_box>
   </link>
-
-  <!-- Fixed Joint: base_link to body -->
   <joint name="base_to_body" type="fixed">
-    <parent link="base_link"/>
-    <child link="body"/>
-    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <parent link="base_link"/><child link="body"/>
   </joint>
-
-  <!-- Front Left Leg -->
-  <link name="thigh_base_fl">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.01 0.01 0.01"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_fl_x" type="revolute">
-    <parent link="body"/>
-    <child link="thigh_base_fl"/>
-    <origin xyz="0.24 0.03 -0.025" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="thigh_fl">
-    <visual>
-      <origin xyz="0 0.03 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/thigh_link.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_fl_y" type="revolute">
-    <parent link="thigh_base_fl"/>
-    <child link="thigh_fl"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="shank_fl">
-    <visual>
-      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/shank.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="shank_joint_fl" type="revolute">
-    <parent link="thigh_fl"/>
-    <child link="shank_fl"/>
-    <origin xyz="0 0.05 -0.15" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <!-- Front Right Leg -->
-  <link name="thigh_base_fr">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.01 0.01 0.01"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_fr_x" type="revolute">
-    <parent link="body"/>
-    <child link="thigh_base_fr"/>
-    <origin xyz="0.24 -0.03 -0.025" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="thigh_fr">
-    <visual>
-      <origin xyz="0 -0.03 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/thigh_link.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_fr_y" type="revolute">
-    <parent link="thigh_base_fr"/>
-    <child link="thigh_fr"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="shank_fr">
-    <visual>
-      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/shank.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="shank_joint_fr" type="revolute">
-    <parent link="thigh_fr"/>
-    <child link="shank_fr"/>
-    <origin xyz="0 -0.05 -0.15" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <!-- Rear Left Leg -->
-  <link name="thigh_base_rl">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.01 0.01 0.01"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_rl_x" type="revolute">
-    <parent link="body"/>
-    <child link="thigh_base_rl"/>
-    <origin xyz="-0.24 0.03 -0.025" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="thigh_rl">
-    <visual>
-      <origin xyz="0 0.03 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/thigh_link.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_rl_y" type="revolute">
-    <parent link="thigh_base_rl"/>
-    <child link="thigh_rl"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="shank_rl">
-    <visual>
-      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/shank.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="shank_joint_rl" type="revolute">
-    <parent link="thigh_rl"/>
-    <child link="shank_rl"/>
-    <origin xyz="0 0.05 -0.15" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <!-- Rear Right Leg -->
-  <link name="thigh_base_rr">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.01 0.01 0.01"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_rr_x" type="revolute">
-    <parent link="body"/>
-    <child link="thigh_base_rr"/>
-    <origin xyz="-0.24 -0.03 -0.025" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="thigh_rr">
-    <visual>
-      <origin xyz="0 -0.03 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/thigh_link.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="thigh_joint_rr_y" type="revolute">
-    <parent link="thigh_base_rr"/>
-    <child link="thigh_rr"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
-  <link name="shank_rr">
-    <visual>
-      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="package://qadru_bot/meshes/shank.stl" scale="1 1 1"/>
-      </geometry>
-    </visual>
-  </link>
-
-  <joint name="shank_joint_rr" type="revolute">
-    <parent link="thigh_rr"/>
-    <child link="shank_rr"/>
-    <origin xyz="0 -0.05 -0.15" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
-  </joint>
-
+  <xacro:macro name="leg" params="name x side">
+    <link name="thigh_base_${name}">
+      <visual>
+        <geometry><sphere radius="0.025"/></geometry>
+        <material name="joint_dark"><color rgba="0.15 0.15 0.18 1"/></material>
+      </visual>
+      <collision><geometry><sphere radius="0.025"/></geometry></collision>
+      <xacro:inertial_box mass="0.08" x="0.04" y="0.04" z="0.04">
+        <origin xyz="0 0 0"/>
+      </xacro:inertial_box>
+    </link>
+    <joint name="thigh_joint_${name}_x" type="revolute">
+      <parent link="body"/><child link="thigh_base_${name}"/>
+      <origin xyz="${x} ${side * 0.055} -0.025"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="12" velocity="8" lower="-0.8" upper="0.8"/>
+      <dynamics damping="0.05" friction="0.01"/>
+    </joint>
+    <link name="thigh_${name}">
+      <visual>
+        <origin xyz="0 ${side * 0.025} -0.075"/>
+        <geometry><mesh filename="package://qadru_bot/meshes/thigh_link.stl" scale="1 1 0.75"/></geometry>
+        <material name="leg_silver"><color rgba="0.65 0.70 0.75 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 ${side * 0.025} -0.075"/>
+        <geometry><box size="0.035 0.05 0.15"/></geometry>
+      </collision>
+      <xacro:inertial_box mass="0.18" x="0.035" y="0.05" z="0.15">
+        <origin xyz="0 ${side * 0.025} -0.075"/>
+      </xacro:inertial_box>
+    </link>
+    <joint name="thigh_joint_${name}_y" type="revolute">
+      <parent link="thigh_base_${name}"/><child link="thigh_${name}"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="12" velocity="8" lower="-1.5" upper="1.5"/>
+      <dynamics damping="0.05" friction="0.01"/>
+    </joint>
+    <link name="shank_${name}">
+      <visual>
+        <origin xyz="0 0 -0.075"/>
+        <geometry><mesh filename="package://qadru_bot/meshes/shank.stl" scale="0.7 0.7 0.9375"/></geometry>
+        <material name="leg_silver"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 -0.07"/>
+        <geometry><box size="0.025 0.025 0.13"/></geometry>
+      </collision>
+      <xacro:inertial_box mass="0.12" x="0.025" y="0.025" z="0.15">
+        <origin xyz="0 0 -0.075"/>
+      </xacro:inertial_box>
+    </link>
+    <joint name="shank_joint_${name}" type="revolute">
+      <parent link="thigh_${name}"/><child link="shank_${name}"/>
+      <origin xyz="0 ${side * 0.05} -0.15"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="12" velocity="8" lower="-2.6" upper="-0.05"/>
+      <dynamics damping="0.05" friction="0.01"/>
+    </joint>
+    <link name="foot_${name}">
+      <visual>
+        <geometry><sphere radius="0.018"/></geometry>
+        <material name="joint_dark"/>
+      </visual>
+      <collision><geometry><sphere radius="0.018"/></geometry></collision>
+      <xacro:inertial_box mass="0.025" x="0.025" y="0.025" z="0.025">
+        <origin xyz="0 0 0"/>
+      </xacro:inertial_box>
+    </link>
+    <joint name="foot_joint_${name}" type="fixed">
+      <parent link="shank_${name}"/><child link="foot_${name}"/>
+      <origin xyz="0 0 -0.15"/>
+    </joint>
+    <gazebo reference="foot_${name}">
+      <mu1>1.0</mu1><mu2>1.0</mu2>
+      <kp>100000</kp><kd>100</kd>
+    </gazebo>
+  </xacro:macro>
+  <xacro:leg name="fl" x="0.24" side="1"/>
+  <xacro:leg name="fr" x="0.24" side="-1"/>
+  <xacro:leg name="rl" x="-0.24" side="1"/>
+  <xacro:leg name="rr" x="-0.24" side="-1"/>
 </robot>

@@ -1,0 +1,15 @@
+cmd_vel_gait:
+  ros__parameters:
+    # 0.0 uses each selected gait's tuned timing and step height.
+    period: 0.0
+    duty_factor: 0.0
+    step_height: 0.0
+    stance_height: 0.24
+    stance_half_width: 0.15
+    max_forward_speed: 0.12
+    max_lateral_speed: 0.08
+    max_yaw_rate: 0.5
+    linear_acceleration: 0.25
+    angular_acceleration: 0.8
+    command_timeout: 0.5
+    attitude_gain: 0.8
