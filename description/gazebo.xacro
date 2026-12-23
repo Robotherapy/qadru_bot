@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- All 12 targets travel in one Actuators message, in FL, FR, RL, RR order. -->
+  <xacro:macro name="position_controller" params="joint index initial">
+    <gazebo>
+      <plugin filename="gz-sim-joint-position-controller-system"
+              name="gz::sim::systems::JointPositionController">
+        <joint_name>${joint}</joint_name>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>${index}</actuator_number>
+        <topic>/model/qadru_bot/joint_commands</topic>
+        <initial_position>${initial}</initial_position>
+        <p_gain>45.0</p_gain><i_gain>0.0</i_gain><d_gain>1.0</d_gain>
+        <cmd_max>12.0</cmd_max><cmd_min>-12.0</cmd_min>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+  <xacro:macro name="leg_controllers" params="leg index side">
+    <xacro:position_controller joint="thigh_joint_${leg}_x" index="${index}" initial="${side * 0.182}"/>
+    <xacro:position_controller joint="thigh_joint_${leg}_y" index="${index + 1}" initial="0.57"/>
+    <xacro:position_controller joint="shank_joint_${leg}" index="${index + 2}" initial="-1.14"/>
+  </xacro:macro>
+  <xacro:leg_controllers leg="fl" index="0" side="1"/>
+  <xacro:leg_controllers leg="fr" index="3" side="-1"/>
+  <xacro:leg_controllers leg="rl" index="6" side="1"/>
+  <xacro:leg_controllers leg="rr" index="9" side="-1"/>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/model/qadru_bot/joint_states</topic>
+      <update_rate>100</update_rate>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/model/qadru_bot/odometry</odom_topic>
+      <tf_topic>/model/qadru_bot/tf</tf_topic>
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+</robot>

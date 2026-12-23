@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+from qadru_bot.cmd_vel_gait import main
+
+if __name__ == '__main__':
+    main()
