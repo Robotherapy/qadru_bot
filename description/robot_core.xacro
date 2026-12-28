@@ -19,6 +19,20 @@
   <joint name="base_to_body" type="fixed">
     <parent link="base_link"/><child link="body"/>
   </joint>
+  <link name="imu_link">
+    <visual>
+      <geometry><box size="0.02 0.02 0.008"/></geometry>
+      <material name="imu_green"><color rgba="0.1 0.8 0.3 1"/></material>
+    </visual>
+    <collision><geometry><box size="0.02 0.02 0.008"/></geometry></collision>
+    <xacro:inertial_box mass="0.005" x="0.02" y="0.02" z="0.008">
+      <origin xyz="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="body"/><child link="imu_link"/>
+    <origin xyz="0 0 0.065"/>
+  </joint>
   <xacro:macro name="leg" params="name x side">
     <link name="thigh_base_${name}">
       <visual>
@@ -83,7 +97,9 @@
         <geometry><sphere radius="0.018"/></geometry>
         <material name="joint_dark"/>
       </visual>
-      <collision><geometry><sphere radius="0.018"/></geometry></collision>
+      <collision name="foot_${name}">
+        <geometry><sphere radius="0.018"/></geometry>
+      </collision>
       <xacro:inertial_box mass="0.025" x="0.025" y="0.025" z="0.025">
         <origin xyz="0 0 0"/>
       </xacro:inertial_box>

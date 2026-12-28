@@ -32,6 +32,8 @@ def test_simulation_has_mass_collision_and_all_actuators():
     assert len(controllers) == 12
     assert [p.findtext('joint_name') for p in controllers] == list(JOINT_NAMES)
     assert [int(p.findtext('actuator_number')) for p in controllers] == list(range(12))
+    publisher = robot.find("gazebo/plugin[@name='gz::sim::systems::JointStatePublisher']")
+    assert [joint.text for joint in publisher.findall('joint_name')] == list(JOINT_NAMES)
     for mesh in robot.findall('.//mesh'):
         assert (ROOT / mesh.get('filename').removeprefix('package://qadru_bot/')).is_file()
     with (ROOT / 'config' / 'gazebo_bridge.yaml').open() as source:

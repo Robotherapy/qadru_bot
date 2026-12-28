@@ -1,0 +1,76 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 39; 46
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 40
+      Color: 120; 125; 130
+    - Class: rviz_default_plugins/RobotModel
+      Name: Quadruped
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+    - Class: rviz_default_plugins/MarkerArray
+      Name: IMU and foot contacts
+      Enabled: true
+      Topic:
+        Value: /sensor_markers
+        Durability Policy: Volatile
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 5
+      Queue Size: 100
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Terrain
+      Enabled: true
+      Topic:
+        Value: /terrain_markers
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Queue Size: 100
+    - Class: rviz_default_plugins/TF
+      Name: Sensor frames
+      Enabled: false
+      Show Names: true
+      Show Axes: true
+      Show Arrows: false
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: base_link
+      Distance: 2.1
+      Pitch: 0.55
+      Yaw: 2.55
+      Focal Point:
+        X: 0.2
+        Y: 0
+        Z: 0
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+Window Geometry:
+  Width: 1200
+  Height: 800
