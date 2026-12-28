@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <gazebo reference="imu_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+  <gazebo reference="imu_link">
+    <sensor name="body_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/model/qadru_bot/imu</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+  <xacro:macro name="foot_sensor" params="leg">
+    <!-- Keep the foot and collision names stable when URDF becomes SDF. -->
+    <gazebo reference="foot_joint_${leg}">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+    <gazebo reference="foot_${leg}">
+      <sensor name="foot_${leg}_contact" type="contact">
+        <always_on>true</always_on>
+        <contact>
+          <collision>foot_${leg}_collision</collision>
+          <topic>/model/qadru_bot/contacts/${leg}</topic>
+        </contact>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:foot_sensor leg="fl"/>
+  <xacro:foot_sensor leg="fr"/>
+  <xacro:foot_sensor leg="rl"/>
+  <xacro:foot_sensor leg="rr"/>
+</robot>

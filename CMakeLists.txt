@@ -6,7 +6,7 @@ find_package(ament_cmake_python REQUIRED)
 
 ament_python_install_package(${PROJECT_NAME})
 
-install(PROGRAMS scripts/cmd_vel_gait DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/cmd_vel_gait scripts/sensor_visualizer DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config description launch worlds meshes DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)

@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="sensors.xacro"/>
   <!-- All 12 targets travel in one Actuators message, in FL, FR, RL, RR order. -->
   <xacro:macro name="position_controller" params="joint index initial">
     <gazebo>
@@ -24,11 +25,20 @@
   <xacro:leg_controllers leg="fr" index="3" side="-1"/>
   <xacro:leg_controllers leg="rl" index="6" side="1"/>
   <xacro:leg_controllers leg="rr" index="9" side="-1"/>
+  <xacro:macro name="leg_state_joints" params="leg">
+    <joint_name>thigh_joint_${leg}_x</joint_name>
+    <joint_name>thigh_joint_${leg}_y</joint_name>
+    <joint_name>shank_joint_${leg}</joint_name>
+  </xacro:macro>
   <gazebo>
     <plugin filename="gz-sim-joint-state-publisher-system"
             name="gz::sim::systems::JointStatePublisher">
       <topic>/model/qadru_bot/joint_states</topic>
       <update_rate>100</update_rate>
+      <xacro:leg_state_joints leg="fl"/>
+      <xacro:leg_state_joints leg="fr"/>
+      <xacro:leg_state_joints leg="rl"/>
+      <xacro:leg_state_joints leg="rr"/>
     </plugin>
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">

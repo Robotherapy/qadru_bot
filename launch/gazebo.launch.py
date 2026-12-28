@@ -50,9 +50,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true', description='Show the Gazebo window'),
+        DeclareLaunchArgument('rviz', default_value='false',
+                             description='Show robot, terrain, IMU axes and foot contacts in RViz'),
         DeclareLaunchArgument('gait', default_value='trot', choices=['trot', 'crawl', 'walk'],
                              description='Initial walking pattern'),
-        DeclareLaunchArgument('world', default_value=os.path.join(share, 'worlds', 'empty.world')),
+        DeclareLaunchArgument('world', default_value=os.path.join(share, 'worlds', 'quadruped.world')),
         DeclareLaunchArgument('gait_config', default_value=os.path.join(share, 'config', 'gait.yaml')),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
@@ -74,6 +76,14 @@ def generate_launch_description():
             parameters=[{'config_file': os.path.join(share, 'config', 'gazebo_bridge.yaml'),
                          'use_sim_time': True}],
             output='screen'),
+        Node(
+            package='qadru_bot', executable='sensor_visualizer',
+            parameters=[{'use_sim_time': True, 'world': world}], output='screen'),
+        Node(
+            package='rviz2', executable='rviz2',
+            arguments=['-d', os.path.join(share, 'config', 'sensors.rviz')],
+            parameters=[{'use_sim_time': True}],
+            condition=IfCondition(LaunchConfiguration('rviz')), output='screen'),
         RegisterEventHandler(OnProcessExit(target_action=spawn, on_exit=after_spawn)),
         spawn,
     ])
